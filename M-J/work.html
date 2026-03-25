@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Modern Experience</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0b0b0b;
+    color: white;
+}
+
+/* REMOVE UNDERLINE EVERYWHERE */
+a {
+    text-decoration: none !important;
+    color: inherit;
+}
+
+/* ===== SIDE MENU ===== */
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    padding: 40px 20px;
+    box-shadow: 3px 0 25px rgba(0,234,255,0.5);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-menu ul {
+    list-style: none;
+}
+
+.side-menu ul li {
+    margin: 20px 0;
+}
+
+.side-menu ul li a {
+    display: block;
+    padding: 12px 18px;
+    color: #00eaff;
+    font-size: 18px;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.side-menu ul li a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #00eaff;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+}
+
+.side-menu ul li a:hover::before {
+    transform: scaleY(1);
+}
+
+.side-menu ul li a:hover {
+    padding-left: 26px;
+    color: #ffffff;
+    text-shadow: 0 0 8px #00eaff;
+}
+
+.side-menu ul li a.active {
+    background: rgba(0,234,255,0.2);
+    color: #00eaff;
+    font-weight: 600;
+    box-shadow: 0 0 12px #00eaff inset;
+}
+
+/* ===== DROPDOWN ===== */
+.has-dropdown {
+    position: relative;
+}
+
+.has-dropdown .dropdown {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    padding: 10px 0;
+    min-width: 180px;
+    box-shadow: 0 5px 20px rgba(0,234,255,0.3);
+}
+
+.has-dropdown .dropdown li a {
+    display: block;
+    padding: 10px 15px;
+    color: #00eaff;
+    font-size: 16px;
+}
+
+.has-dropdown .dropdown li a:hover {
+    background: #00eaff;
+    color: black;
+}
+
+.has-dropdown:hover .dropdown {
+    display: block;
+}
+
+/* ===== PAGE 1 ===== */
+.page1 {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: url('https://tse3.mm.bing.net/th/id/OIP.botWo1MyvqZ31PVH8UN-kgHaDt?pid=ImgDet&w=184&h=92&c=7&dpr=1.3&o=7&rm=3') no-repeat center center/cover;
+    position: relative;
+}
+
+.page1 h1 {
+    font-size: 64px;
+    color: #acadb5;
+    text-shadow: 0 0 10px #00eaff, 0 0 40px #00eaff;
+    margin-bottom: 20px;
+    animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+    from { text-shadow:0 0 10px #00eaff; }
+    to { text-shadow:0 0 30px #00eaff; }
+}
+
+.page1 p {
+    font-size: 24px;
+    color: #fff;
+    text-shadow: 0 0 10px black;
+    max-width: 800px;
+    margin-bottom: 30px;
+}
+
+.page1 .btn {
+    padding: 15px 35px;
+    border: 2px solid #00eaff;
+    border-radius: 30px;
+    color: #00eaff;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.page1 .btn:hover {
+    background: #00eaff;
+    color: black;
+    transform: scale(1.05);
+}
+
+/* ===== PAGE 2 ===== */
+.page2 {
+    padding: 100px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0,0,0,0.85);
+    margin: 100px;
+}
+
+.page2 h2 {
+    font-size: 48px;
+    color: #00eaff;
+    margin-bottom: 60px;
+}
+
+.experience-box {
+    background: rgba(0,0,0,0.6);
+    border-left: 4px solid #00eaff;
+    padding: 25px 35px;
+    margin: 20px 0;
+    width: 80%;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,234,255,0.3);
+    transition: 0.3s;
+    display: flex;
+    gap: 20px;
+}
+
+.experience-box i {
+    font-size: 36px;
+    color: #00eaff;
+}
+
+.experience-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 40px #00eaff;
+}
+
+/* ===== PAGE 3 ===== */
+.page3 {
+    padding: 100px 40px;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.page3 h1 {
+    font-size: 48px;
+    color: #00eaff;
+    margin-bottom: 60px;
+}
+
+/* CONTAINER */
+.box-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+/* CLICKABLE BOX */
+.link-box {
+    display: block;
+    width: 250px;
+    background: rgba(0,0,0,0.6);
+    border: 3px solid #00eaff;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+/* HOVER EFFECT */
+.link-box:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 40px #00eaff;
+}
+
+/* TEXT */
+.link-box h3 {
+    color: #00eaff;
+    margin-bottom: 10px;
+}
+
+.link-box p {
+    color: #eee;
+    font-size: 14px;
+    line-height: 1.6;
+}
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background-image: url("https://static.vecteezy.com/system/resources/thumbnails/042/521/177/small_2x/ai-generated-the-abstract-background-of-the-hacker-threat-photo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+}
+
+/* ===== FIXED SIDE MENU ===== */
+.side-menu {
+    position: fixed; /* keeps menu fixed */
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh; /* full viewport height */
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    padding: 40px 20px;
+    box-shadow: 3px 0 25px rgba(0,234,255,0.5);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-menu ul {
+    list-style: none;
+    padding: 0;
+}
+
+.side-menu ul li {
+    margin: 20px 0;
+}
+
+.side-menu ul li a {
+    display: block;
+    padding: 12px 18px;
+    text-decoration: none;
+    color: #00eaff;
+    font-size: 18px;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.side-menu ul li a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #00eaff;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+}
+
+.side-menu ul li a:hover::before {
+    transform: scaleY(1);
+}
+
+.side-menu ul li a:hover {
+    padding-left: 26px;
+    color: #ffffff;
+    text-shadow: 0 0 8px #00eaff;
+}
+
+.side-menu ul li a.active {
+    background: rgba(0,234,255,0.2);
+    color: #00eaff;
+    font-weight: 600;
+    box-shadow: 0 0 12px #00eaff inset;
+}
+/* ===== DROPDOWN ===== */
+.has-dropdown {
+    position: relative;
+}
+
+.has-dropdown .dropdown {
+    display: none; /* hide by default */
+    position: absolute;
+    left: 100%; /* show right side of menu if you want */
+    top: 0;      /* align with top of parent */
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    padding: 10px 0;
+    min-width: 180px;
+    box-shadow: 0 5px 20px rgba(0,234,255,0.3);
+    z-index: 1000;
+}
+
+.has-dropdown .dropdown li {
+    margin: 0;
+}
+
+.has-dropdown .dropdown li a {
+    display: block;
+    padding: 10px 15px;
+    color: #00eaff;
+    font-size: 16px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.has-dropdown .dropdown li a:hover {
+    background: #00eaff;
+    color: black;
+    text-shadow: 0 0 5px #00eaff;
+}
+
+/* Show dropdown on hover */
+.has-dropdown:hover .dropdown {
+    display: block;
+}
+/* ===== HIRE ME LINK STYLE ===== */
+.side-menu a.hire-me {
+    color: #facc15; /* golden accent */
+    font-weight: 600;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.side-menu a.hire-me::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #facc15;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+}
+
+.side-menu a.hire-me:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #facc15, 0 0 20px #facc15;
+    padding-left: 26px; /* smooth slide effect */
+}
+
+.side-menu a.hire-me:hover::before {
+    transform: scaleY(1);
+}
+
+
+/* ===== HERO SECTION ===== */
+.hero-section {
+    margin-left: 240px;
+    padding: 120px 40px;
+    text-align: center;
+    position: relative;
+}
+
+.hero-overlay {
+    background: rgba(0,0,0,0.5);
+    padding: 60px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    animation: fadeIn 1.5s ease forwards;
+}
+
+.hero-section h1 {
+    font-size: 48px;
+    color: #00eaff;
+    margin-bottom: 20px;
+    animation: slideIn 1s ease forwards;
+}
+
+.hero-section .quote {
+    font-size: 22px;
+    color: white;
+    text-shadow: 0 0 8px #00eaff;
+}
+
+/* ===== CONTENT SECTIONS ===== */
+.content-section {
+    margin-left: 240px;
+    padding: 50px 60px;
+    background: rgba(0,0,0,0.5);
+    margin-bottom: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.content-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #00eaff;
+}
+
+.content-section h2 {
+    color: #00eaff;
+    font-size: 36px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.content-section p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #eee;
+    text-align: justify;
+}
+
+/* ===== VISION & MISSION ===== */
+.vision-section {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-left: 240px;
+    padding: 50px 40px;
+}
+
+.vision-section .box {
+    flex: 1 1 300px;
+    background: rgba(0,234,255,0); /* semi-transparent base */
+    border: 1px solid #00eaff;
+    padding: 30px 20px;
+    border-radius: 20px;
+    color: #fff;
+    transition: 0.4s ease;
+    backdrop-filter: blur(8px);
+}
+
+/* Hover effect to make text more readable */
+.vision-section .box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 40px #37e1f0; /* stronger glow */
+    background: rgba(0,234,255,1); /* brighter background */
+    color: #0616f1; /* text becomes fully white */
+    text-shadow: 0 0 12px #00eaff; /* subtle glow on text */
+}
+/* ===== FOOTER ===== */
+footer {
+    margin-left: 220px;
+    background: rgba(0,0,0,0.9);
+    border-top: 1px solid rgba(0,234,255,0.3);
+     box-shadow: inset 0 2px 15px rgba(0,234,255,0.6);
+    padding: 15px 20px;
+    text-align: center;
+}
+
+footer .quote {
+    font-size: 20px;
+    color: white;
+    text-shadow: 0 0 10px #00eaff;
+    margin-bottom: 15px;
+}
+
+.footer-icons a {
+    color: #00eaff;
+    font-size: 22px;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+.footer-icons a:hover {
+    color: white;
+    transform: scale(1.4);
+    text-shadow: 0 0 10px #00eaff;
+}
+
+.footer-name {
+    font-size: 14px;
+    margin-top: 10px;
+    opacity: 0.7;
+    color: #00eaff;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    0% {opacity:0;}
+    100% {opacity:1;}
+}
+
+@keyframes slideIn {
+    0% {opacity:0; transform: translateY(-20px);}
+    100% {opacity:1; transform: translateY(0);}
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 900px) {
+    .hero-section, .content-section, .vision-section {
+        margin-left: 0;
+        padding: 30px 20px;
+    }
+    .vision-section {
+        flex-direction: column;
+    }
+    .side-menu {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 20px 0;
+        position: relative;
+        height: auto;
+    }
+    footer {
+        margin-left: 0;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .page1 h1 { font-size: 42px; }
+    .page1 p { font-size: 18px; }
+    .page2 h2, .page3 h1 { font-size: 32px; }
+    .link-box { width: 90%; }
+}
+</style>
+</head>
+<body>
+<!-- ===== SIDE MENU ===== -->
+<nav class="side-menu">
+    <ul>
+        <li><a href="index.html" class="active">Mustafa</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="has-dropdown">
+            <a href="education.html">Education <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown">
+                <li><a href="school.html">School</a></li>
+           
+                <li><a href="online.html">Online Courses</a></li>
+          
+            </ul>
+        </li>
+        <li class="has-dropdown">
+            <a href="work.html">Experience </a>
+            
+        </li>
+        <li><a href="skill.html">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+         <li><a href="contact.html" class="hire-me">Hire Me</a></li>
+    </ul>
+</nav>
+
+<!-- ===== PAGE 1 ===== -->
+<section class="page1" id="page1">
+  <h1>The Value of Work</h1>
+  <p>"Great achievements come from small consistent efforts. Every step matters and every skill counts."</p>
+  <a href="#page2" class="btn">See My Experience</a>
+</section>
+
+<!-- ===== PAGE 2 ===== -->
+<section class="page2" id="page2">
+  <h2>Where I Gained My Experience</h2>
+  <div class="experience-box">
+    <i class="fas fa-school"></i>
+    <div class="experience-content">
+      <h3>School & College</h3>
+      <p>Learned discipline, teamwork, and the foundation of critical thinking through class projects, competitions, and collaborative assignments.</p>
+    </div>
+  </div>
+  <div class="experience-box">
+    <i class="fas fa-university"></i>
+    <div class="experience-content">
+      <h3>University</h3>
+      <p>Expanded technical knowledge, problem-solving skills, and research experience in my field of study. Engaged in group projects and presentations.</p>
+    </div>
+  </div>
+  <div class="experience-box">
+    <i class="fas fa-laptop-code"></i>
+    <div class="experience-content">
+      <h3>Online Courses & Certifications</h3>
+      <p>Enhanced my skills in web development, data science, and design through reputable platforms and certifications, staying up-to-date with modern tech.</p>
+    </div>
+  </div>
+  <div class="experience-box">
+    <i class="fas fa-briefcase"></i>
+    <div class="experience-content">
+      <h3>Internships & Volunteer Work</h3>
+      <p>Real-world experience applying skills in professional environments, developing soft skills, leadership, and project execution abilities.</p>
+    </div>
+  </div>
+  
+</section>
+
+<section class="page3" id="page3">
+  <h1>Where I Worked</h1>
+
+  <div class="box-container">
+    
+    <a href="https://www.jwl.org/" target="_blank" class="link-box">
+      <h3>JWL</h3>
+      <p><strong>Position:</strong> Onsite Facilitator</p>
+      <p><strong>Years:</strong> 2021 - 2022</p>
+      <p>
+        An Onsite Facilitator at JWL guides and supports students in blended learning,
+        coordinating sessions, fostering collaboration, and connecting learners with faculty.
+      </p>
+    </a>
+    
+    <a href="https://www.jwl.org/about-us/our-partners" target="_blank" class="link-box">
+      <h3>JWL-JRS</h3>
+      <p><strong>Position:</strong> English Advanced Trainer</p>
+      <p><strong>Years:</strong> 2021 - 2024</p>
+      <p>
+        An English Advanced Trainer develops high-level communication skills,
+        improving fluency, writing, comprehension, and real-world language confidence.
+      </p>
+    </a>
+    
+    <a href="https://unchannel.org/jobs/93008" target="_blank" class="link-box">
+      <h3>WFP</h3>
+      <p><strong>Position:</strong> Field Coordinator</p>
+      <p><strong>Years:</strong> 2024 - 2026</p>
+      <p>
+        A Field Coordinator manages operations, supports program delivery,
+        coordinates with partners, and ensures effective implementation in the field.
+      </p>
+    </a>
+
+  </div>
+</section>
+<!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <p class="quote">"The most dangerous weapon in the digital world is knowledge."</p>
+            <div class="footer-icons">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="footer-name">© Mustafa</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Skills Portfolio</title>
+
+<!-- ICONS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#fff;
+    scroll-behavior:smooth;
+}
+
+/* ===== FIXED BACK ICON ===== */
+.nav-icon{
+    position:fixed;
+    top:20px;
+    left:20px;
+    font-size:24px;
+    color:#38bdf8;
+    cursor:pointer;
+    transition:0.3s;
+    z-index:1000;
+}
+
+.nav-icon:hover{
+    transform:scale(1.2);
+    color:#0ea5e9;
+}
+
+/* ===== PAGES ===== */
+section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    padding:60px 20px;
+    transition: all 0.5s ease;
+}
+
+/* ===== PAGE 1 ===== */
+#page1{
+    text-align:center;
+}
+
+#page1 h1{
+    font-size:48px;
+    margin-bottom:20px;
+    color:#38bdf8;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+#page1 p{
+    max-width:650px;
+    line-height:1.8;
+    opacity:0.85;
+    font-size:18px;
+    color:#cbd5e1;
+}
+
+/* BUTTON */
+.start-btn{
+    margin-top:30px;
+    padding:14px 35px;
+    border:none;
+    background:linear-gradient(90deg,#38bdf8,#0ea5e9);
+    color:#0f172a;
+    font-weight:bold;
+    font-size:16px;
+    border-radius:40px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 4px 15px rgba(0,0,0,0.4);
+}
+
+.start-btn:hover{
+    background:linear-gradient(90deg,#0ea5e9,#38bdf8);
+    transform:scale(1.05);
+}
+
+/* ===== PAGE 2 ===== */
+#page2{
+    align-items:flex-start;
+}
+
+/* SKILL SECTION */
+.skills-container{
+    width:100%;
+    max-width:900px;
+    margin:auto;
+}
+
+/* SECTION TITLE */
+.skill-title{
+    margin:40px 0 20px;
+    font-size:24px;
+    color:#38bdf8;
+    border-bottom:2px solid #0ea5e9;
+    padding-bottom:5px;
+}
+
+/* SKILL ITEM */
+.skill{
+    margin:20px 0;
+    transition:0.3s;
+}
+
+.skill:hover{
+    transform:scale(1.02);
+}
+
+.skill-name{
+    display:flex;
+    justify-content:space-between;
+    font-weight:bold;
+    margin-bottom:8px;
+    font-size:16px;
+}
+
+.skill-name span:first-child{
+    color:#f1f5f9;
+}
+
+.skill-description{
+    font-size:14px;
+    color:#94a3b8;
+    margin-bottom:5px;
+}
+
+/* BAR */
+.skill-bar{
+    width:100%;
+    height:10px;
+    background:#1e293b;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.skill-fill{
+    height:100%;
+    background:linear-gradient(90deg,#38bdf8,#0ea5e9);
+    border-radius:15px;
+    transition:width 1s ease-in-out;
+}
+
+/* SKILL PERCENTAGES */
+.s1{width:95%;}
+.s2{width:92%;}
+.s3{width:94%;}
+.s4{width:93%;}
+.s5{width:96%;}
+.s6{width:91%;}
+.s7{width:93%;}
+.s8{width:92%;}
+.s9{width:94%;}
+.s10{width:95%;}
+.s11{width:92%;}
+.s12{width:93%;}
+.s13{width:91%;}
+.s14{width:90%;}
+.s15{width:92%;}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    #page1 h1{font-size:32px;}
+    .skill-title{font-size:20px;}
+    .skill-name{font-size:14px;}
+    .skill-description{font-size:12px;}
+}
+
+
+/* ===== FOOTER ===== */
+footer {
+    position: relative;       
+    padding: 15px 0;
+    text-align: right;
+    background: rgb(0, 0, 0, 0,6);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(0,234,255,0,3);
+    color: #00eaff;
+    box-shadow: inset 0 2px 15px rgba(0,234,255,0.8);
+    margin-left: 0;
+    display: flex;
+}
+
+footer .footer-content {
+    margin-left: 300px;       
+    width: calc(100% - 220px); 
+    max-width: 900px;
+    margin-right: auto;
+    text-align: center;
+}
+
+footer .quote {
+    font-size: 20px;
+    font-style: italic;
+    text-shadow: 0 0 8px #00eaff;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+footer .footer-icons a {
+    color: #00eaff;
+    font-size: 22px;
+    margin: 0 12px;
+    transition: all 0.3s ease;
+}
+
+footer .footer-icons a:hover {
+    color: white;
+    transform: scale(1.4) rotate(10deg);
+    text-shadow: 0 0 12px #00eaff;
+}
+
+footer .footer-name { font-size: 14px; opacity: 0.7; margin-top: 10px; }
+
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== FIXED BACK ICON LINKED TO skill.html ===== -->
+<a href="skill.html">
+    <i class="fas fa-arrow-left nav-icon"></i>
+</a>
+
+<!-- ===== PAGE 1 ===== -->
+<section id="page1">
+
+    <h1>My Professional Skills</h1>
+
+    <p>
+        A dedicated professional with strong expertise in teaching, management, 
+        and technology. Passionate about empowering others, solving problems, 
+        and building modern digital solutions through creativity and discipline.
+    </p>
+
+    <button class="start-btn" onclick="goToPage('page2')">
+        View My Skills
+    </button>
+
+</section>
+
+<!-- ===== PAGE 2 ===== -->
+<section id="page2">
+
+    <div class="skills-container">
+
+        <!-- CORE SKILLS -->
+        <div class="skill-title">Core Professional Skills</div>
+
+        <div class="skill">
+            <div class="skill-name"><span>Teaching & Training</span><span>95%</span></div>
+            <div class="skill-description">Deliver effective lessons and empower learners with knowledge.</div>
+            <div class="skill-bar"><div class="skill-fill s1"></div></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-name"><span>Facilitation</span><span>92%</span></div>
+            <div class="skill-description">Guide discussions and workshops to achieve productive outcomes.</div>
+            <div class="skill-bar"><div class="skill-fill s2"></div></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-name"><span>Management</span><span>94%</span></div>
+            <div class="skill-description">Lead teams efficiently and organize resources strategically.</div>
+            <div class="skill-bar"><div class="skill-fill s3"></div></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-name"><span>Problem Solving</span><span>93%</span></div>
+            <div class="skill-description">Identify issues quickly and implement effective solutions.</div>
+            <div class="skill-bar"><div class="skill-fill s4"></div></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-name"><span>Communication</span><span>96%</span></div>
+            <div class="skill-description">Convey ideas clearly and build strong professional relationships.</div>
+            <div class="skill-bar"><div class="skill-fill s5"></div></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-name"><span>Analytical Thinking</span><span>91%</span></div>
+            <div class="skill-description">Analyze data and trends to make informed decisions.</div>
+            <div class="skill-bar"><div class="skill-fill s6"></div></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-name"><span>Critical Thinking</span><span>93%</span></div>
+            <div class="skill-description">Evaluate situations and generate innovative solutions.</div>
+            <div class="skill-bar"><div class="skill-fill s7"></div></div>
+        </div>
+
+        <!-- PERSONAL -->
+        <div class="skill-title">Personal Strengths</div>
+
+        <div class="skill">
+            <div class="skill-name"><span>Creativity</span><span>92%</span></div>
+            <div class="skill-description">Think outside the box and generate unique ideas.</div>
+            <div class="skill-bar"><div class="skill-fill s8"></div></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-name"><span>Hardworking</span><span>94%</span></div>
+            <div class="skill-description">Consistently commit effort to achieve excellence.</div>
+            <div class="skill-bar"><div class="skill-fill s9"></div></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-name"><span>Discipline</span><span>95%</span></div>
+            <div class="skill-description">Maintain focus and follow structured routines effectively.</div>
+            <div class="skill-bar"><div class="skill-fill s10"></div></div>
+        </div>
+
+        <!-- TECH -->
+        <div class="skill-title">Technical Skills</div>
+
+        <div class="skill">
+            <div class="skill-name"><span>Networking</span><span>92%</span></div>
+            <div class="skill-description">Connect and manage systems for efficient communication.</div>
+            <div class="skill-bar"><div class="skill-fill s11"></div></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-name"><span>Online Tools</span><span>93%</span></div>
+            <div class="skill-description">Utilize digital platforms to improve workflow and collaboration.</div>
+            <div class="skill-bar"><div class="skill-fill s12"></div></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-name"><span>Website Dashboards</span><span>91%</span></div>
+            <div class="skill-description">Design and manage user-friendly dashboards for web applications.</div>
+            <div class="skill-bar"><div class="skill-fill s13"></div></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-name"><span>Databases</span><span>90%</span></div>
+            <div class="skill-description">Organize and manage data efficiently for analysis.</div>
+            <div class="skill-bar"><div class="skill-fill s14"></div></div>
+        </div>
+
+        <!-- PROGRAMMING -->
+        <div class="skill-title">Programming Skills</div>
+
+        <div class="skill">
+            <div class="skill-name"><span>HTML</span><span>93%</span></div>
+            <div class="skill-description">Build structured, semantic, and responsive web pages.</div>
+            <div class="skill-bar"><div class="skill-fill s7"></div></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-name"><span>CSS</span><span>92%</span></div>
+            <div class="skill-description">Style web pages creatively with modern design principles.</div>
+            <div class="skill-bar"><div class="skill-fill s11"></div></div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-name"><span>JavaScript</span><span>92%</span></div>
+            <div class="skill-description">Create interactive and dynamic user experiences online.</div>
+            <div class="skill-bar"><div class="skill-fill s15"></div></div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+function goToPage(pageId){
+    document.getElementById(pageId).scrollIntoView({
+        behavior:"smooth"
+    });
+}
+</script>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <p class="quote">"The most dangerous weapon in the digital world is knowledge."</p>
+        <div class="footer-icons">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p class="footer-name">© Mustafa</p>
+    </div>
+</footer>
+
+</body>
+</html>

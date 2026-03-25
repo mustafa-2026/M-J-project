@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mustafa | Hobbies & Goals</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0f1c, #02050a);
+    color: white;
+}
+
+.side-menu {
+    position: fixed; /* keeps menu fixed */
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh; /* full viewport height */
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    padding: 40px 20px;
+    box-shadow: 3px 0 25px rgba(0,234,255,0.5);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-menu ul {
+    list-style: none;
+    padding: 0;
+}
+
+.side-menu ul li {
+    margin: 20px 0;
+}
+
+.side-menu ul li a {
+    display: block;
+    padding: 12px 18px;
+    text-decoration: none;
+    color: #00eaff;
+    font-size: 18px;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.side-menu ul li a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #00eaff;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+}
+
+.side-menu ul li a:hover::before {
+    transform: scaleY(1);
+}
+
+.side-menu ul li a:hover {
+    padding-left: 26px;
+    color: #ffffff;
+    text-shadow: 0 0 8px #00eaff;
+}
+
+.side-menu ul li a.active {
+    background: rgba(0,234,255,0.2);
+    color: #00eaff;
+    font-weight: 600;
+    box-shadow: 0 0 12px #00eaff inset;
+}
+/* ===== DROPDOWN ===== */
+.has-dropdown {
+    position: relative;
+}
+
+.has-dropdown .dropdown {
+    display: none; /* hide by default */
+    position: absolute;
+    left: 100%; /* show right side of menu if you want */
+    top: 0;      /* align with top of parent */
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    padding: 10px 0;
+    min-width: 180px;
+    box-shadow: 0 5px 20px rgba(0,234,255,0.3);
+    z-index: 1000;
+}
+
+.has-dropdown .dropdown li {
+    margin: 0;
+}
+
+.has-dropdown .dropdown li a {
+    display: block;
+    padding: 10px 15px;
+    color: #00eaff;
+    font-size: 16px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.has-dropdown .dropdown li a:hover {
+    background: #00eaff;
+    color: black;
+    text-shadow: 0 0 5px #00eaff;
+}
+
+/* Show dropdown on hover */
+.has-dropdown:hover .dropdown {
+    display: block;
+}
+/* ===== HIRE ME LINK STYLE ===== */
+.side-menu a.hire-me {
+    color: #facc15; /* golden accent */
+    font-weight: 600;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.side-menu a.hire-me::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #facc15;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+}
+
+.side-menu a.hire-me:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #facc15, 0 0 20px #facc15;
+    padding-left: 26px; /* smooth slide effect */
+}
+
+.side-menu a.hire-me:hover::before {
+    transform: scaleY(1);
+}
+
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+    position: fixed;
+    top: 20px;
+    left: 240px;
+    width: 45px;
+    height: 45px;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid rgba(0,234,255,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00eaff;
+    font-size: 18px;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+    z-index: 1001;
+}
+
+.back-btn:hover {
+    background: #00eaff;
+    color: black;
+    box-shadow: 0 0 15px #00eaff;
+    transform: scale(1.1);
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+    margin-left: 240px;
+    padding: 60px 40px;
+}
+
+/* ===== TITLE ===== */
+.title {
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 50px;
+    color: #00eaff;
+    text-shadow: 0 0 15px #00eaff;
+}
+
+/* ===== GRID ===== */
+.grid {
+    display: grid;
+    gap: 30px;
+}
+
+.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* ===== CARD ===== */
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,234,255,0.2);
+    backdrop-filter: blur(15px);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.04);
+    box-shadow: 0 0 30px #00eaff;
+    border-color: #00eaff;
+}
+
+.card h2 {
+    color: #00eaff;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* ===== SECTION ===== */
+.section {
+    margin-bottom: 80px;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+    height: 2px;
+    background: linear-gradient(to right, transparent, #00eaff, transparent);
+    margin: 60px 0;
+}
+footer .quote {
+    font-size: 20px;
+    font-style: italic;
+    text-shadow: 0 0 8px #00eaff;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+footer .footer-icons a {
+    color: #00eaff;
+    font-size: 22px;
+    margin: 0 12px;
+    transition: all 0.3s ease;
+}
+
+footer .footer-icons a:hover {
+    color: white;
+    transform: scale(1.4) rotate(10deg);
+    text-shadow: 0 0 12px #00eaff;
+}
+
+footer .footer-name { font-size: 14px; opacity: 0.7; margin-top: 10px; }
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 900px) {
+    .container { flex-direction: column; }
+    .left, .right { flex: unset; height: 50vh; }
+    .about h1 { font-size:36px; }
+    .about p { font-size:16px; }
+
+    .side-menu {
+        width: 100%;
+        height: auto;
+        position: relative; /* mobile menu */
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 20px 0;
+    }
+
+    main, header, footer { margin-left: 0; padding-left: 0; }
+    footer { margin-left: 0; }
+}
+/* ===== FOOTER ===== */
+footer {
+    position: relative;       /* normal flow */
+    padding: 15px 0;
+    text-align: right;
+    background: rgba(0,0,0,0,3);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(0,234,255,0.3);
+    color: #00eaff;
+    box-shadow: inset 0 2px 15px rgba(0,234,255,0.6);
+    
+    /* Make footer span full width, menu over it */
+    margin-left: 0;
+    display: flex;
+}
+
+footer .footer-content {
+    margin-left: 430px;       /* shift content right to leave space for menu */
+    width: calc(100% - 220px); /* take remaining width */
+    max-width: 900px;
+    margin-right: auto;
+    text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav class="side-menu">
+    <ul>
+        <li><a href="index.html" class="active">Mustafa</a></li>
+        <li><a href="about.html">About</a></li>
+        
+        <!-- Education with dropdown -->
+        <li class="has-dropdown">
+            <a href="education.html">Education <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown">
+                <li><a href="school.html">School</a></li>
+               
+                <li><a href="online.html">Online Courses</a></li>
+              
+            </ul>
+        </li>
+        <li class="has-dropdown">
+    <a href="work.html">Experience</a>
+  
+</li>
+        <li><a href="skill.html">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+         <li><a href="contact.html" class="hire-me">Hire Me</a></li>
+    </ul>
+</nav>
+
+<!-- BACK BUTTON -->
+<a href="#" class="back-btn" onclick="history.back()">
+    <i class="fas fa-arrow-left"></i>
+</a>
+
+<div class="container">
+
+    <!-- HOBBIES -->
+    <div class="section">
+        <h1 class="title">My Hobbies</h1>
+
+        <div class="grid grid-3">
+            <div class="card"><h2>Reading</h2><p>Reading daily expands your mind, empowers thoughts, and transforms perspectives.</p></div>
+            <div class="card"><h2>Walking</h2><p>Walking clears the mind, strengthens body, and awakens inner clarity</p></div>
+            <div class="card"><h2>Adventurer</h2><p>Adventure begins when comfort ends; courage creates unforgettable life experiences.</p></div>
+            <div class="card"><h2>Critical Thinking</h2><p>Think critically, question deeply, and never accept things without understanding.</p></div>
+            <div class="card"><h2>Analyzing</h2><p>Analyzing details reveals truth, solves problems, and guides wise decisions.</p></div>
+            <div class="card"><h2>Discipline</h2><p>Discipline today builds strength, focus, and a future full of success.</p></div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- GOALS -->
+    <div class="section">
+        <h1 class="title">My Goals</h1>
+
+        <div class="grid grid-2">
+            <div class="card"><h2>Personal Goal – Best Version of Myself</h2><p>The greatest journey we undertake is the one within ourselves. Every day offers a chance to learn, grow, and refine our mind, body, and spirit. To become the best version of oneself is not about perfection, but about courage, persistence, and the unwavering commitment to rise above challenges and embrace every opportunity to evolve.</p></div>
+            <div class="card"><h2>Community Goal – Open Doors for Others</h2><p>True success is measured not by what we achieve alone, but by how we uplift others. I strive to stand as a bridge for those who face closed doors, offering guidance, opportunities, and hope. By creating spaces for others to flourish, we strengthen communities, inspire collective growth, and leave a legacy that empowers generations.</p></div>
+            <div class="card"><h2>Professional Goal</h2><p>Innovation is more than an idea; it is the force that transforms possibilities into reality. I aim to build ventures that not only succeed but also empower others, creating opportunities, fostering creativity, and driving meaningful change. Business, when guided by purpose and vision, becomes a tool to shape a better world and touch lives profoundly</p></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <p class="quote">"The most dangerous weapon in the digital world is knowledge."</p>
+        <div class="footer-icons">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p class="footer-name">© Mustafa</p>
+    </div>
+</footer>
+
+</body>
+</html>

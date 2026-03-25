@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Me</title>
+
+<!-- ICONS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+/* ===== SIDE MENU ===== */
+.side-menu {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh; 
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    padding: 40px 20px;
+    box-shadow: 3px 0 25px rgba(0,234,255,0.5);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-menu ul { list-style: none; padding: 0; }
+.side-menu ul li { margin: 20px 0; }
+.side-menu ul li a {
+    display: block;
+    padding: 12px 18px;
+    text-decoration: none;
+    color: #00eaff;
+    font-size: 18px;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.4s ease;
+}
+.side-menu ul li a::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 4px; height: 100%;
+    background: #00eaff;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+}
+.side-menu ul li a:hover::before { transform: scaleY(1); }
+.side-menu ul li a:hover {
+    padding-left: 26px;
+    color: #fff;
+    text-shadow: 0 0 8px #00eaff;
+}
+.side-menu ul li a.active {
+    background: rgba(0,234,255,0.2);
+    color: #00eaff;
+    font-weight: 600;
+    box-shadow: 0 0 12px #00eaff inset;
+}
+.has-dropdown { position: relative; }
+.has-dropdown .dropdown {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    padding: 10px 0;
+    min-width: 180px;
+    box-shadow: 0 5px 20px rgba(0,234,255,0.3);
+    z-index: 1000;
+}
+.has-dropdown:hover .dropdown { display: block; }
+.has-dropdown .dropdown li a {
+    display: block;
+    padding: 10px 15px;
+    color: #00eaff;
+    font-size: 16px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.has-dropdown .dropdown li a:hover {
+    background: #00eaff;
+    color: black;
+    text-shadow: 0 0 5px #00eaff;
+}
+
+/* ===== HIRE ME LINK STYLE ===== */
+.side-menu a.hire-me {
+    color: #facc15; /* golden accent */
+    font-weight: 600;
+    position: relative;
+    transition: all 0.4s ease;
+}
+.side-menu a.hire-me::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #facc15;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+}
+.side-menu a.hire-me:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #facc15, 0 0 20px #facc15;
+    padding-left: 26px; /* smooth slide effect */
+}
+.side-menu a.hire-me:hover::before {
+    transform: scaleY(1);
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content{
+    margin-left:230px;
+    padding:40px 30px;
+    width:100%;
+    flex: 1;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* ===== BACK ICON ===== */
+.nav-icon{
+    position:fixed;
+    top:20px;
+    left:20px;
+    font-size:24px;
+    color:#38bdf8;
+    cursor:pointer;
+    z-index:1100;
+    transition:0.3s;
+}
+.nav-icon:hover{
+    transform:scale(1.2);
+    color:#0ea5e9;
+}
+
+/* ===== HEADER & PARAGRAPH BOXES ===== */
+.header-box {
+    background: #1e293b;
+    padding: 25px 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    min-width: 300px;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    transition: 0.3s;
+
+    /* CENTER HORIZONTALLY WITH FLEXIBLE MARGIN */
+    margin-left: var(--header-margin-left, auto);
+    margin-right: var(--header-margin-right, auto);
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.header-box h1 {
+    font-size: 36px;
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.header-box p {
+    font-size: 16px;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.header-box:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
+
+/* ===== CONTACT INFO AS BOXES ===== */
+.contact-info{
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    justify-content:center;
+    margin-bottom:50px;
+}
+
+.contact-box{
+    background:#1e293b;
+    padding:30px 40px;
+    min-width:250px;
+    min-height:100px;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    gap:25px;
+    transition:0.3s;
+    text-decoration:none;
+    color:#fff;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    font-size:16px;
+}
+
+.contact-box i{
+    font-size:30px;
+    color:#38bdf8;
+    transition:0.3s;
+}
+
+.contact-box span{
+    font-size:18px;
+    font-weight:500;
+}
+
+.contact-box:hover{
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    color:#fff;
+    transform: translateY(-5px) scale(1.02);
+    box-shadow:0 10px 25px rgba(0,0,0,0.7);
+}
+
+.contact-box:hover i{
+    color:#fff;
+}
+
+/* ===== CONTACT FORM ===== */
+form{
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+    max-width:600px;
+    width:100%;
+    box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+form input, form select, form textarea{
+    width:100%;
+    padding:12px 15px;
+    margin-bottom:20px;
+    border:none;
+    border-radius:10px;
+    background:#0f172a;
+    color:#fff;
+    font-size:14px;
+}
+
+form input::placeholder,
+form select::placeholder,
+form textarea::placeholder{
+    color:#94a3b8;
+}
+
+form button{
+    padding:14px 25px;
+    background:linear-gradient(90deg,#38bdf8,#0ea5e9);
+    border:none;
+    border-radius:40px;
+    font-weight:bold;
+    color:#0f172a;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+form button:hover{
+    background:linear-gradient(90deg,#0ea5e9,#38bdf8);
+    transform:scale(1.05);
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(0,234,255,0.3);
+    color: #00eaff;
+    box-shadow: inset 0 2px 15px rgba(0,234,255,0.6);
+    padding:20px 0;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    margin-left: 230px;
+}
+
+footer .footer-content{
+    max-width:900px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+}
+
+footer .quote {
+    font-size: 20px;
+    font-style: italic;
+    text-shadow: 0 0 8px #00eaff;
+    color: #ffffff;
+}
+
+footer .footer-icons a {
+    color: #00eaff;
+    font-size: 22px;
+    margin: 0 12px;
+    transition: all 0.3s ease;
+}
+
+footer .footer-icons a:hover {
+    color: white;
+    transform: scale(1.4) rotate(10deg);
+    text-shadow: 0 0 12px #00eaff;
+}
+
+footer .footer-name {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+    .main-content{
+        margin-left:0;
+        padding:20px;
+    }
+    .side-menu{
+        width:60px;
+        padding-top:60px;
+    }
+    .side-menu a{
+        font-size:0;
+        padding:15px 0;
+    }
+    .contact-info{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SIDE MENU ===== -->
+<nav class="side-menu">
+    <ul>
+        <li><a href="index.html" class="active">Mustafa</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="has-dropdown">
+            <a href="education.html">Education <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown">
+                <li><a href="school.html">School</a></li>
+               
+                <li><a href="online.html">Online Courses</a></li>
+        
+                
+            </ul>
+        </li>
+        <li class="has-dropdown">
+            <a href="work.html">Experience</a>
+            
+        <li><a href="skill.html">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="hire-me">Hire Me</a></li>
+    </ul>
+</nav>
+
+<!-- ===== BACK ICON LINKED TO skill.html ===== -->
+<a href="skill.html">
+    <i class="fas fa-arrow-left nav-icon"></i>
+</a>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main-content">
+    <div class="header-box">
+        <h1>Contact Me</h1>
+        <p>I’m always open to opportunities, collaborations, or professional discussions. Reach out through any of the following options or send a message using the form below.</p>
+    </div>
+
+    <!-- CONTACT INFO AS LINKS -->
+    <div class="contact-info">
+        <a href="mailto:mustafajafari@example.com" class="contact-box">
+            <i class="fas fa-envelope"></i><span>Email Me</span>
+        </a>
+        <a href="tel:+93701234567" class="contact-box">
+            <i class="fas fa-phone"></i><span>Call Me</span>
+        </a>
+        <a href="https://linkedin.com/in/mustafajafari" target="_blank" class="contact-box">
+            <i class="fab fa-linkedin"></i><span>LinkedIn Profile</span>
+        </a>
+        
+    </div>
+
+    <!-- CONTACT FORM -->
+    <form action="#" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <select name="subject" required>
+            <option value="" disabled selected>Select Subject</option>
+            <option value="job">Job / Work Opportunity</option>
+            <option value="collaboration">Collaboration / Partnership</option>
+            <option value="mentorship">Mentorship / Guidance Request</option>
+            <option value="feedback">Feedback on Portfolio / Work</option>
+            <option value="general">General Inquiry</option>
+        </select>
+        <textarea name="message" placeholder="Your Message" required rows="5"></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-content">
+        <p class="quote">"The most dangerous weapon in the digital world is knowledge."</p>
+        <div class="footer-icons">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p class="footer-name">© Mustafa</p>
+    </div>
+</footer>
+
+</body>
+</html>

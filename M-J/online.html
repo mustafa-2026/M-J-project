@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Learning Portfolio</title>
+
+<!-- Font Awesome for footer/social icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+body {
+    background-image: url("https://img.pikbest.com/backgrounds/20190116/225-big-data-blue-technology-geometric-line-background_1854746.jpg!bw700");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: white;
+}
+
+/* ===== FIXED SIDE MENU ===== */
+.side-menu {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh; 
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    padding: 40px 20px;
+    box-shadow: 3px 0 25px rgba(0,234,255,0.5);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-menu ul {
+    list-style: none;
+    padding: 0;
+}
+
+.side-menu ul li {
+    margin: 20px 0;
+}
+
+.side-menu ul li a {
+    display: block;
+    padding: 12px 18px;
+    text-decoration: none;
+    color: #00eaff;
+    font-size: 18px;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.side-menu ul li a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #00eaff;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+}
+
+.side-menu ul li a:hover::before {
+    transform: scaleY(1);
+}
+
+.side-menu ul li a:hover {
+    padding-left: 26px;
+    color: #ffffff;
+    text-shadow: 0 0 8px #00eaff;
+}
+
+.side-menu ul li a.active {
+    background: rgba(0,234,255,0.2);
+    color: #00eaff;
+    font-weight: 600;
+    box-shadow: 0 0 12px #00eaff inset;
+}
+
+/* ===== DROPDOWN ===== */
+.has-dropdown {
+    position: relative;
+}
+
+.has-dropdown .dropdown {
+    display: none; 
+    position: absolute;
+    left: 100%; 
+    top: 0;      
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    padding: 10px 0;
+    min-width: 180px;
+    box-shadow: 0 5px 20px rgba(0,234,255,0.3);
+    z-index: 1000;
+}
+
+.has-dropdown:hover .dropdown {
+    display: block;
+}
+/* ===== HIRE ME LINK STYLE ===== */
+.side-menu a.hire-me {
+    color: #facc15; /* golden accent */
+    font-weight: 600;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.side-menu a.hire-me::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #facc15;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+}
+
+.side-menu a.hire-me:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #facc15, 0 0 20px #facc15;
+    padding-left: 26px; /* smooth slide effect */
+}
+
+.side-menu a.hire-me:hover::before {
+    transform: scaleY(1);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    position: relative;       
+    padding: 15px 0;
+    text-align: right;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(0,234,255,0.3);
+    color: #00eaff;
+    box-shadow: inset 0 2px 15px rgba(0,234,255,0.6);
+    margin-left: 0;
+    display: flex;
+}
+
+footer .footer-content {
+    margin-left: 430px;       
+    width: calc(100% - 220px); 
+    max-width: 900px;
+    margin-right: auto;
+    text-align: center;
+}
+
+footer .quote {
+    font-size: 20px;
+    font-style: italic;
+    text-shadow: 0 0 8px #00eaff;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+footer .footer-icons a {
+    color: #00eaff;
+    font-size: 22px;
+    margin: 0 12px;
+    transition: all 0.3s ease;
+}
+
+footer .footer-icons a:hover {
+    color: white;
+    transform: scale(1.4) rotate(10deg);
+    text-shadow: 0 0 12px #00eaff;
+}
+
+footer .footer-name { font-size: 14px; opacity: 0.7; margin-top: 10px; }
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    margin-left: 240px; /* space for menu */
+    padding: 50px 30px;
+    color: white;
+    min-height: 100vh;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+}
+
+/* HERO IMAGE */
+.hero-image {
+    width: 100%;
+    max-height: 600px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 2px solid #00eaff;
+    box-shadow: 0 0 25px #00eaff;
+    margin-bottom: 30px;
+}
+
+/* HEADINGS */
+.main-content h1, .main-content h2 {
+    color: #00eaff;
+    text-shadow: 0 0 10px #00eaff;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* PARAGRAPHS */
+.main-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: justify;
+    padding: 0 10px;
+    margin-bottom: 20px;
+}
+
+/* QUOTE BOX */
+.quote-box {
+    font-style: italic;
+    font-size: 20px;
+    color: #ffffff;
+    background: rgba(0,234,255,0.1);
+    border-left: 4px solid #00eaff;
+    padding: 15px 20px;
+    margin: 25px auto;
+    max-width: 800px;
+    text-align: center;
+}
+
+/* ===== PAGE 3 MODERN STUDY GRID ===== */
+#page3 {
+    padding: 60px 30px;
+}
+
+.study-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.study-box {
+    display: block;
+    background: rgba(0,0,0,0.6);
+    border: 2px solid rgba(0,234,255,0.5);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: left;
+    color: #f1f1f1;
+    text-decoration: none;
+    transition: all 0.5s ease;
+    box-shadow: 0 6px 20px rgba(0,234,255,0.2);
+    position: relative;
+}
+
+.study-box h3 {
+    color: #00eaff;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    transition: all 0.4s ease;
+}
+
+.study-box p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #e0f7fa;
+    transition: all 0.4s ease;
+}
+
+.study-box::after {
+    content: "\f08e";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1.4rem;
+    color: rgba(0,234,255,0.7);
+    transition: all 0.4s ease;
+}
+
+.study-box:hover {
+    background: rgba(0,0,0,0.85);
+    box-shadow: 0 15px 35px rgba(0,234,255,0.6);
+    transform: translateY(-8px) scale(1.03);
+    border-color: #00eaff;
+}
+
+.study-box:hover h3,
+.study-box:hover p,
+.study-box:hover::after {
+    color: #ffffff;
+    text-shadow: 0 0 12px #00eaff;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 900px) {
+    .main-content { margin-left: 0; padding: 30px 15px; }
+    .hero-image { max-height: 400px; }
+    .side-menu { width: 100%; height: auto; position: relative; flex-direction: row; justify-content: space-around; padding: 20px 0; }
+    .study-grid { gap: 20px; }
+}
+/* ===== Modern Page 2 Style ===== */
+#page2 {
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(10px);
+}
+
+.hover-box {
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 25px;
+    border: 1px solid rgba(0, 234, 255, 0.4);
+    padding: 50px 40px;
+    max-width: 900px;
+    width: 100%;
+    text-align: left;
+    box-shadow: 0 8px 30px rgba(0, 234, 255, 0.15), 0 0 15px rgba(0, 126, 255, 0.1);
+    transition: all 0.5s ease;
+}
+
+.hover-box h2 {
+    font-size: 2.2rem;
+    color: #00eaff;
+    margin-bottom: 25px;
+    font-weight: 600;
+    text-shadow: 0 0 12px rgba(0, 234, 255, 0.7);
+    text-align: center;
+}
+
+.hover-box p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #e0f7fa;
+    text-align: justify;
+    text-decoration: none; /* remove underline if any */
+    padding-left: 12px;
+    border-left: 3px solid rgba(0, 234, 255, 0.6); /* accent line */
+    margin-bottom: 18px;
+    transition: all 0.4s ease;
+}
+
+/* Hover Effect */
+.hover-box:hover {
+    background: rgba(0, 0, 0, 0.75);
+    box-shadow: 0 20px 50px rgba(0, 234, 255, 0.4), 0 0 60px rgba(0, 126, 255, 0.3);
+    transform: translateY(-8px) scale(1.02);
+}
+
+.hover-box:hover h2,
+.hover-box:hover p {
+    color: #ffffff;
+    text-shadow: 0 0 20px #00eaff, 0 0 30px #00bcd4;
+}
+
+/* First letter styling for modern look */
+.hover-box p::first-letter {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #00eaff;
+    float: left;
+    margin-right: 8px;
+    line-height: 1;
+}
+
+/* Responsive */
+@media screen and (max-width: 900px) {
+    .hover-box {
+        padding: 35px 25px;
+        border-radius: 20px;
+    }
+
+    .hover-box h2 {
+        font-size: 1.8rem;
+    }
+
+    .hover-box p {
+        font-size: 1rem;
+        padding-left: 8px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SIDE MENU ===== -->
+<nav class="side-menu">
+    <ul>
+        <li><a href="index.html" class="active">Mustafa</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="has-dropdown">
+            <a href="education.html">Education <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown">
+                <li><a href="school.html">School</a></li>
+               
+                <li><a href="online.html">Online Courses</a></li>
+                
+            </ul>
+        </li>
+        <li class="has-dropdown">
+            <a href="work.html">Experience </a>
+            
+        </li>
+        <li><a href="skill.html">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html" class="hire-me">Hire Me</a></li>
+    </ul>
+</nav>
+
+<!-- PAGE 1 -->
+<section id="page1" class="main-content">
+    <img src="https://th.bing.com/th/id/OIP.O_P046Nkn8DQwlCo2kn-vgHaHa?w=166&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Online Learning" class="hero-image">
+    <h1>Online Learning</h1>
+    <p>Online learning has transformed education worldwide, offering flexibility, accessibility, and opportunities to learners everywhere.</p>
+    <div class="quote-box">
+        "Education is not limited by geography or time; online learning opens doors that were once closed."
+    </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2" class="main-content">
+  <div class="hover-box">
+    <h2>The Value of Online Learning</h2>
+    <p>
+      Online learning has transformed education by removing barriers of time and location. It allows learners to study at their own pace, balancing personal and professional commitments, which makes education accessible to everyone. Unlike traditional classrooms, online platforms offer diverse learning resources—interactive videos, discussion forums, and downloadable materials—catering to individual learning styles and improving understanding and retention.
+    </p>
+    <p>
+      This approach also fosters self-discipline, responsibility, and critical thinking, as learners must manage their own progress. Global connectivity further enriches learning, connecting students with experts and peers worldwide, expanding perspectives and collaboration skills.
+    </p>
+    <p>
+      Moreover, online learning is cost-effective, providing affordable access to quality education and certifications that enhance career opportunities. By combining flexibility, accessibility, and skill development, online learning empowers individuals to grow intellectually and professionally, making it one of the most valuable tools in today’s fast-paced, interconnected world.
+    </p>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3" class="main-content">
+    <h2>What I Have Studied</h2>
+    <div class="study-grid">
+        <a href="https://sos.xim.edu.in/academic-programs/pg-program-mba-sm/" target="_blank" class="study-box">
+            <h3>XIM India</h3>
+            <p>Field: Bachelor of Arts in Sustainable Development<br>
+            Learned environmental issues, social justice, economics, policy, ethics, and sustainability practices.</p>
+        </a>
+
+        <a href="https://loyolacampus.com/program-post/peace-leader-2/" target="_blank" class="study-box">
+            <h3>Hakima University - JWL</h3>
+            <p>Field: Peace & Leadership Studies<br>
+            Developed knowledge in conflict resolution, leadership, and community engagement.</p>
+        </a>
+
+        <a href="https://agora.unicef.org/course/info.php?id=915" target="_blank" class="study-box">
+            <h3>UNICEF</h3>
+            <p>Field: Child Protection<br>
+            Studied child rights, safeguarding, and program implementation strategies.</p>
+        </a>
+
+        <a href="https://xim.edu.in/wp-content/uploads/2024/08/BASD-and-CLS-Brochure.pdf" target="_blank" class="study-box">
+            <h3>XIM India</h3>
+            <p>Field: CLS Certificate in Liberal Studies<br>
+            Explored critical thinking, communication, and interdisciplinary studies.</p>
+        </a>
+
+        <a href="https://soliya.net/training/" target="_blank" class="study-box">
+            <h3>Soley-Connect Programme</h3>
+            <p>Field: 21st Century Skills<br>
+            Learned digital literacy, innovation, and problem-solving in modern workplaces.</p>
+        </a>
+
+        <a href="https://www.afghangeeksedu.org/programs/web-development" target="_blank" class="study-box">
+            <h3>Afghan Geek</h3>
+            <p>Field: Web Development<br>
+            Developed skills in front-end, back-end, and full-stack web development projects.</p>
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <div class="quote">“Learning never exhausts the mind.”</div>
+        <div class="footer-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <div class="footer-name">&copy; 2026 Mustafa Jafari</div>
+    </div>
+</footer>
+
+</body>
+</html>

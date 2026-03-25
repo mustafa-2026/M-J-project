@@ -1,0 +1,411 @@
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+body {
+    background-image: url("https://img.pikbest.com/backgrounds/20190116/225-big-data-blue-technology-geometric-line-background_1854746.jpg!bw700");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: white;
+}
+
+/* ===== FIXED SIDE MENU ===== */
+.side-menu {
+    position: fixed; /* keeps menu fixed */
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh; /* full viewport height */
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    padding: 40px 20px;
+    box-shadow: 3px 0 25px rgba(0,234,255,0.5);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-menu ul {
+    list-style: none;
+    padding: 0;
+}
+
+.side-menu ul li {
+    margin: 20px 0;
+}
+
+.side-menu ul li a {
+    display: block;
+    padding: 12px 18px;
+    text-decoration: none;
+    color: #00eaff;
+    font-size: 18px;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.side-menu ul li a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #00eaff;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+}
+
+.side-menu ul li a:hover::before {
+    transform: scaleY(1);
+}
+
+.side-menu ul li a:hover {
+    padding-left: 26px;
+    color: #ffffff;
+    text-shadow: 0 0 8px #00eaff;
+}
+
+.side-menu ul li a.active {
+    background: rgba(0,234,255,0.2);
+    color: #00eaff;
+    font-weight: 600;
+    box-shadow: 0 0 12px #00eaff inset;
+}
+/* ===== DROPDOWN ===== */
+.has-dropdown {
+    position: relative;
+}
+
+.has-dropdown .dropdown {
+    display: none; /* hide by default */
+    position: absolute;
+    left: 100%; /* show right side of menu if you want */
+    top: 0;      /* align with top of parent */
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    padding: 10px 0;
+    min-width: 180px;
+    box-shadow: 0 5px 20px rgba(0,234,255,0.3);
+    z-index: 1000;
+}
+
+.has-dropdown .dropdown li {
+    margin: 0;
+}
+
+.has-dropdown .dropdown li a {
+    display: block;
+    padding: 10px 15px;
+    color: #00eaff;
+    font-size: 16px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.has-dropdown .dropdown li a:hover {
+    background: #00eaff;
+    color: black;
+    text-shadow: 0 0 5px #00eaff;
+}
+
+/* Show dropdown on hover */
+.has-dropdown:hover .dropdown {
+    display: block;
+}
+/* ===== HIRE ME LINK STYLE ===== */
+.side-menu a.hire-me {
+    color: #facc15; /* golden accent */
+    font-weight: 600;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.side-menu a.hire-me::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #facc15;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+}
+
+.side-menu a.hire-me:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #facc15, 0 0 20px #facc15;
+    padding-left: 26px; /* smooth slide effect */
+}
+
+.side-menu a.hire-me:hover::before {
+    transform: scaleY(1);
+}
+
+/* ===== HEADER ===== */
+header {
+    padding: 70px 20px 50px 240px; /* space for fixed menu */
+    text-align: center;
+}
+
+header h1.glow {
+    font-size: 60px;
+    color: #00eaff;
+    text-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff, 0 0 40px #00eaff, 0 0 60px #00eaff;
+    letter-spacing: 8px;
+    animation: glowPulse 2s infinite alternate;
+    margin-bottom: 15px;
+}
+
+@keyframes glowPulse {
+    from { text-shadow: 0 0 10px #00eaff; }
+    to { text-shadow: 0 0 30px #00eaff, 0 0 60px #00eaff; }
+}
+
+header .quote {
+    font-size: 20px;
+    color: #ffffff;
+    text-shadow: 0 0 12px black;
+    display: block;
+    margin-bottom: 8px;
+}
+
+header .quote2 {
+    font-style: italic;
+    color: #00eaff;
+}
+
+/* ===== MAIN CONTENT ===== */
+main {
+    margin-left: 240px; /* shift content for fixed menu */
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.scroll-box {
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 15px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #f1f1f1;
+    background: rgba(0, 0, 0, 0.6);
+    border-left: 4px solid #00ffff;
+    border-radius: 10px;
+    text-align: justify;
+}
+
+/* Smooth modern scrollbar */
+.scroll-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scroll-box::-webkit-scrollbar-thumb {
+    background: #00ffff;
+    border-radius: 10px;
+}
+
+/* ===== PROFILE CARD ===== */
+.profile-card {
+    width: 450px;
+    margin: 30px auto;
+    padding: 35px 30px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(14px);
+    border-radius: 25px;
+    border: 1px solid rgba(0,234,255,0.3);
+    box-shadow: 0 0 30px rgba(0,234,255,0.5), inset 0 0 15px rgba(0,234,255,0.2);
+    transition: 0.4s ease;
+    text-align: center;
+}
+
+.profile-card:hover {
+    transform: translateY(-12px) scale(1.08);
+    box-shadow: 0 0 50px #00eaff, 0 0 90px rgba(0,234,255,0.7);
+}
+
+.profile-card img {
+    max-width: 120px;
+    border-radius: 50%;
+    border: 3px solid #00eaff;
+    margin-bottom: 20px;
+    box-shadow: 0 0 25px #00eaff;
+    transition: 0.4s;
+}
+
+.profile-card img:hover { transform: scale(1.15); }
+
+.profile-card h2 { color: #00eaff; margin-bottom: 5px; font-size: 28px; }
+.profile-card h4 { color: #aaa; margin-bottom: 15px; }
+.bio { font-style: italic; opacity: 0.9; margin-bottom: 15px; }
+
+.profile-card .learn-more {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: 1px solid #00eaff;
+    border-radius: 25px;
+    color: #00eaff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.profile-card .learn-more:hover {
+    background: #00eaff;
+    color: black;
+    box-shadow: 0 0 20px #00eaff;
+}
+
+.icons {
+    margin-top: 20px;
+}
+
+.icons i {
+    font-size: 24px;
+    margin: 10px;
+    color: #00eaff;
+    transition: 0.3s;
+}
+
+.icons i:hover {
+    color: white;
+    transform: scale(1.5) rotate(10deg);
+    text-shadow: 0 0 12px #00eaff;
+}
+
+
+
+footer .quote {
+    font-size: 20px;
+    font-style: italic;
+    text-shadow: 0 0 8px #00eaff;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+footer .footer-icons a {
+    color: #00eaff;
+    font-size: 22px;
+    margin: 0 12px;
+    transition: all 0.3s ease;
+}
+
+footer .footer-icons a:hover {
+    color: white;
+    transform: scale(1.4) rotate(10deg);
+    text-shadow: 0 0 12px #00eaff;
+}
+
+footer .footer-name { font-size: 14px; opacity: 0.7; margin-top: 10px; }
+
+/* ===== ABOUT ME PAGE ===== */
+.container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+.left {
+    flex: 1;
+    background: url('https://img.freepik.com/premium-photo/black-white-image-programmer-sitting-alone-dimly-lit-room-with-single-desk-lamp_891336-49462.jpg') no-repeat center center;
+    background-size: cover;
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.left:hover { transform: scale(1.05); filter: brightness(1.2); }
+
+.right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    background: rgba(0,0,0,0.5);
+    color: rgba(255,255,255,0.8);
+    transition: color 0.4s ease, background 0.4s ease;
+}
+
+.right:hover { color: #ffffff; background: rgba(0,0,0,0.7); }
+
+.about { max-width: 600px; text-align:left; }
+.about h1 { font-size:48px; margin-bottom:20px; font-weight:700; }
+.about h2 { font-size:36px; margin-top:20px; color:#00eaff; }
+.about p { font-size:18px; line-height:1.8; margin-bottom:15px; }
+
+.discover-more {
+    display:inline-block;
+    margin-top:10px;
+    padding:10px 20px;
+    border:1px solid #00eaff;
+    border-radius:20px;
+    color:#00eaff;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.discover-more:hover {
+    background:#00eaff;
+    color:black;
+    box-shadow:0 0 15px #00eaff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 900px) {
+    .container { flex-direction: column; }
+    .left, .right { flex: unset; height: 50vh; }
+    .about h1 { font-size:36px; }
+    .about p { font-size:16px; }
+
+    .side-menu {
+        width: 100%;
+        height: auto;
+        position: relative; /* mobile menu */
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 20px 0;
+    }
+
+    main, header, footer { margin-left: 0; padding-left: 0; }
+    footer { margin-left: 0; }
+}
+/* ===== FOOTER ===== */
+footer {
+    position: relative;       /* normal flow */
+    padding: 15px 0;
+    text-align: right;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(0,234,255,0.3);
+    color: #00eaff;
+    box-shadow: inset 0 2px 15px rgba(0,234,255,0.6);
+    
+    /* Make footer span full width, menu over it */
+    margin-left: 0;
+    display: flex;
+}
+
+footer .footer-content {
+    margin-left: 430px;       /* shift content right to leave space for menu */
+    width: calc(100% - 220px); /* take remaining width */
+    max-width: 900px;
+    margin-right: auto;
+    text-align: center;
+}

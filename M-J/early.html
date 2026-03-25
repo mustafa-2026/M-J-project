@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Early Life</title>
+<style>
+  /* ===== GLOBAL ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+  body, html { scroll-behavior: smooth; color: #333; line-height: 1.6; }
+  a { text-decoration: none; color: inherit; cursor: pointer; }
+  img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.25); transition: transform 0.3s, box-shadow 0.3s; }
+  img:hover { transform: scale(1.03); box-shadow: 0 12px 25px rgba(0,0,0,0.35); }
+  h1,h2,h3,h4,h5 { font-weight: 600; }
+  p { font-size: 1.1rem; margin-bottom: 1.2rem; }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px 15px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 9999;
+  }
+  .navbar h3 a { font-size: 1.5rem; color: #ff6b6b; }
+  .navbar a { font-size: 1rem; color: #333; padding: 8px 12px; border-radius: 8px; background-color: #f4f4f4; transition: 0.3s; }
+  .navbar a:hover { background-color: #ff6b6b; color: white; transform: translateX(3px); }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: url('https://static.vecteezy.com/system/resources/previews/027/597/737/non_2x/child-s-shadow-on-swings-silhouette-concept-photo.jpg') no-repeat center center/cover;
+    height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; position: relative; color: white;
+  }
+  .hero::before { content:""; position:absolute; top:0; left:0; right:0; bottom:0; background-color: rgba(0,0,0,0.55); z-index:1; }
+  .hero-content { position: relative; z-index:2; max-width: 80%; padding:20px; background: rgba(0,0,0,0.2); border-radius:15px; }
+  .hero-content h1 { font-size:3rem; margin-bottom:20px; }
+  .hero-content p { font-size:1.3rem; font-style:italic; margin-bottom:25px; }
+  .hero-content a { display:inline-block; padding:14px 35px; background: linear-gradient(45deg,#ff6b6b,#ff4757); color:white; font-weight:bold; border-radius:50px; transition:0.3s; }
+  .hero-content a:hover { transform:translateY(-3px); box-shadow:0 6px 15px rgba(0,0,0,0.3); }
+
+  /* ===== SECTIONS ===== */
+  section { padding:80px 20px; }
+  .biography { background-color:#f9f9f9; text-align:center; }
+  .biography h2 { font-size:2.8rem; margin-bottom:20px; color:#ff6b6b; }
+  .section-title { font-size:1.6rem; color:#ff6b6b; font-weight:600; margin:30px 0 15px; }
+  .biography p { max-width:800px; margin:0 auto 20px; }
+
+  /* ===== HOMETOWN ===== */
+  .hometown-section { display:flex; flex-wrap:wrap; gap:50px; justify-content:center; margin-top:40px; }
+  .hometown-card { flex:1 1 400px; max-width:500px; background:#fff; border-radius:15px; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.15); transition: transform 0.3s, box-shadow 0.3s; }
+  .hometown-card:hover { transform:translateY(-5px); box-shadow:0 12px 25px rgba(0,0,0,0.25); }
+  .hometown-card img { border-radius:0; box-shadow:none; }
+  .hometown-card p { padding:15px 20px; }
+  .hometown-card a { display:block; margin-top:-10px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:1024px){
+    .hero-content h1{ font-size:2.5rem; }
+    .hero-content p{ font-size:1.2rem; }
+    .biography h2{ font-size:2.4rem; }
+  }
+  @media (max-width:768px){
+    .hero-content h1{ font-size:2rem; }
+    .hero-content p{ font-size:1.1rem; }
+    .biography h2{ font-size:2rem; }
+    .hometown-section{ flex-direction:column; gap:30px; }
+    .navbar{ top:10px; left:10px; padding:15px 10px; }
+  }
+  /* ===== FOOTER ===== */
+footer {
+    margin-left: 0px;
+    background: rgba(50, 32, 32, 0.9);
+    border-top: 1px solid rgba(0,234,255,0.3);
+    padding: 0px 20px;
+}
+
+.footer-content {
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+}
+
+footer .quote {
+    padding: 10px;
+    margin-left: 90px;
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: white;
+    text-shadow: 0 0 10px #00eaff;
+}
+
+.footer-icons a {
+    color: #00eaff;
+    font-size: 22px;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+.footer-icons a:hover {
+    color: white;
+    transform: scale(1.4);
+    text-shadow: 0 0 10px #00eaff;
+}
+
+.footer-name {
+    margin-top: 5px;
+    font-size: 14px;
+    opacity: 0.7;
+    margin-left: 100px;
+    color:#00eaff;
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+  <h3><a href="index.html">Mustafa</a></h3>
+  <a href="javascript:history.back()">Back</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Welcome to My Story</h1>
+    <p>"Every journey begins with a single step."</p>
+    <p>I was born in 2002 in Khidir district, Daikundi province, a quiet place in central Afghanistan. My early years were full of challenges and learning experiences that shaped who I am today.</p>
+    <a href="#biography">Learn More</a>
+  </div>
+</section>
+
+<!-- ===== BIOGRAPHY ===== -->
+<section id="biography" class="biography">
+  <h2>My Childhood & Journey</h2>
+  <p class="section-title">Early Life</p>
+  <p>I spent my early years in Khidir, a serene district in Daikundi province. Growing up in a remote area, life was simple but full of challenges that taught me resilience, patience, and the value of learning from every experience.</p>
+  <p class="section-title">Education</p>
+  <p>I began my formal education in my hometown and developed a love for learning from a young age. Over the years, I pursued knowledge not only in school but also through personal exploration, gaining practical skills that shaped my perspective on life.</p>
+  <p class="section-title">Work & Experiences</p>
+  <p>As I grew older, I gained valuable experiences by working with local organizations, volunteering with government initiatives, and collaborating on private projects. These experiences helped me build a strong foundation of professional and personal growth, preparing me for future opportunities.</p>
+</section>
+
+<!-- ===== HOMETOWN ===== -->
+<section id="hometown" class="biography">
+  <h2>My Hometown</h2>
+  <div class="hometown-section">
+    <div class="hometown-card">
+      <p class="section-title">Khidir District</p>
+      <p>Khidir is a peaceful and scenic district in Daikundi province, central Afghanistan. Known for its serene landscapes and close-knit community, it is the place where my early life began, shaping my character and values.</p>
+      <a href="https://youtu.be/05FXXjmdUZw?si=3zgvMJGRNwB4ZyAl" target="_blank">
+        <img src="https://i.pinimg.com/736x/51/8f/dd/518fddff478d3c6b77e81d512cb79229.jpg" alt="Khidir District">
+      </a>
+    </div>
+    <div class="hometown-card">
+      <p class="section-title">Daikundi Province</p>
+      <p>Daikundi is a mountainous province in central Afghanistan, known for its stunning natural beauty and rich cultural heritage. It is home to several districts, including Khidir, and has played an important role in shaping my early experiences and upbringing.</p>
+      <a href="https://youtu.be/442HazeJli8?si=vpAFZ2IKZI7ibCUG" target="_blank">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.s6Xa-4zlnfip7XC_DvXDSgHaEo?pid=ImgDet&w=182&h=114&c=7&dpr=1.3&o=7&rm=3" alt="Daikundi Province">
+      </a>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <p class="quote">"The most dangerous weapon in the digital world is knowledge."</p>
+        <div class="footer-icons">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p class="footer-name">© Mustafa</p>
+    </div>
+</footer>
+
+
+</body>
+</html>
